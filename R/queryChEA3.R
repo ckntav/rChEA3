@@ -123,7 +123,7 @@
 
 #' Query ChEA3 API for TF enrichment
 #'
-#'#' Sends a gene list to the ChEA3 web service to identify enriched
+#' Sends a gene list to the ChEA3 web service to identify enriched
 #' transcription factors using multiple evidence sources.
 #' The gene list should consist of HGNC-approved gene symbols.
 #'
@@ -145,13 +145,18 @@
 #'     "GTEx--Coexpression", "ARCHS4--Coexpression",
 #'     "ENCODE--ChIP-seq", "ReMap--ChIP-seq",
 #'     "Literature--ChIP-seq", "Enrichr--Queries").
+#'   If the API cannot be reached, returns an error status, or sends a
+#'   response in an unexpected format, an informative message is shown and
+#'   \code{NULL} is returned (invisibly).
 #' @export
 #'
 #' @examples
 #' \donttest{
 #'     results <- queryChEA3(c("SMAD9","FOXO1","MYC","STAT1","STAT3","SMAD3"))
-#'     names(results)
-#'     head(results[["Integrated--meanRank"]])
+#'     if (!is.null(results)) {
+#'         names(results)
+#'         head(results[["Integrated--meanRank"]])
+#'     }
 #'
 #'     # Querying a local ChEA3 server
 #'     # results <- queryChEA3(
@@ -169,21 +174,38 @@ queryChEA3 <- function(genes,
     payload <- list(query_name = query_name, gene_set = unname(genes))
 
     resp <- tryCatch(
-        httr::POST(url, body = payload, encode = "json"),
+        httr::POST(url, body = payload, encode = "json", httr::timeout(60)),
         error = function(e) {
-            stop("Failed to connect to ChEA3 API. Please check your internet connection.",
-                 call. = FALSE)
+            message("Could not reach the ChEA3 API at ", url, ": ",
+                    conditionMessage(e),
+                    "\nPlease check your internet connection or try again later.")
+            NULL
         }
     )
+    if (is.null(resp)) return(invisible(NULL))
 
-    if (httr::status_code(resp) != 200) {
-        stop("ChEA3 API request failed with status ", httr::status_code(resp),
-             ". Please try again later or check the API status at https://maayanlab.cloud/chea3/",
-             call. = FALSE)
+    status <- httr::status_code(resp)
+    if (status != 200) {
+        message("ChEA3 API request failed with HTTP status ", status,
+                " (", url, ").",
+                "\nThe service may be temporarily unavailable. Please try again ",
+                "later or check the API status at https://maayanlab.cloud/chea3/")
+        return(invisible(NULL))
     }
 
-    txt <- httr::content(resp, "text", encoding = "UTF-8")
-    parsed <- jsonlite::fromJSON(txt)
+    parsed <- tryCatch({
+        txt <- httr::content(resp, "text", encoding = "UTF-8")
+        jsonlite::fromJSON(txt)
+    }, error = function(e) NULL)
+
+    if (!is.list(parsed) || is.data.frame(parsed) || length(parsed) == 0 ||
+        is.null(names(parsed)) ||
+        !all(vapply(parsed, is.data.frame, logical(1)))) {
+        message("The ChEA3 API returned a response in an unexpected format ",
+                "(", url, "). The API may have changed or be temporarily ",
+                "unavailable. Please try again later.")
+        return(invisible(NULL))
+    }
 
     .check_chea3_collections(parsed)
     if (isTRUE(verbose)) {

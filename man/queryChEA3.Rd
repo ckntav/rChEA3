@@ -34,17 +34,22 @@ c("Integrated--meanRank", "Integrated--topRank",
 "GTEx--Coexpression", "ARCHS4--Coexpression",
 "ENCODE--ChIP-seq", "ReMap--ChIP-seq",
 "Literature--ChIP-seq", "Enrichr--Queries").
+If the API cannot be reached, returns an error status, or sends a
+response in an unexpected format, an informative message is shown and
+\code{NULL} is returned (invisibly).
 }
 \description{
-#' Sends a gene list to the ChEA3 web service to identify enriched
+Sends a gene list to the ChEA3 web service to identify enriched
 transcription factors using multiple evidence sources.
 The gene list should consist of HGNC-approved gene symbols.
 }
 \examples{
 \donttest{
     results <- queryChEA3(c("SMAD9","FOXO1","MYC","STAT1","STAT3","SMAD3"))
-    names(results)
-    head(results[["Integrated--meanRank"]])
+    if (!is.null(results)) {
+        names(results)
+        head(results[["Integrated--meanRank"]])
+    }
 
     # Querying a local ChEA3 server
     # results <- queryChEA3(
