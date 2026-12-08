@@ -1,6 +1,6 @@
 # Query ChEA3 API for TF enrichment
 
-\#' Sends a gene list to the ChEA3 web service to identify enriched
+Sends a gene list to the ChEA3 web service to identify enriched
 transcription factors using multiple evidence sources. The gene list
 should consist of HGNC-approved gene symbols.
 
@@ -45,7 +45,9 @@ collection and contains an enrichment table with transcription factors
 and their statistics. The expected names are: c("Integrated–meanRank",
 "Integrated–topRank", "GTEx–Coexpression", "ARCHS4–Coexpression",
 "ENCODE–ChIP-seq", "ReMap–ChIP-seq", "Literature–ChIP-seq",
-"Enrichr–Queries").
+"Enrichr–Queries"). If the API cannot be reached, returns an error
+status, or sends a response in an unexpected format, an informative
+message is shown and `NULL` is returned (invisibly).
 
 ## Examples
 
@@ -78,11 +80,10 @@ and their statistics. The expected names are: c("Integrated–meanRank",
 #>     ✔ Enrichr — TF-target co-occurrence in Enrichr queries
 #>         Use <your_result>[["Enrichr--Queries"]]
 #>   ──────────────────── 
-    names(results)
-#> [1] "Integrated--meanRank" "Integrated--topRank"  "GTEx--Coexpression"  
-#> [4] "ReMap--ChIP-seq"      "Enrichr--Queries"     "ENCODE--ChIP-seq"    
-#> [7] "ARCHS4--Coexpression" "Literature--ChIP-seq"
-    head(results[["Integrated--meanRank"]])
+    if (!is.null(results)) {
+        names(results)
+        head(results[["Integrated--meanRank"]])
+    }
 #>     Query Name Rank      TF Score
 #> 1 rChEA3_query    1   FOSL2 62.60
 #> 2 rChEA3_query    2    ETS2 74.25

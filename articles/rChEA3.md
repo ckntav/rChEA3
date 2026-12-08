@@ -95,6 +95,7 @@ results <- queryChEA3(genes)
 #>     ✔ Enrichr — TF-target co-occurrence in Enrichr queries
 #>         Use <your_result>[["Enrichr--Queries"]]
 #>   ────────────────────
+api_ok <- !is.null(results)
 ```
 
 By default, the query is sent to the public ChEA3 API
@@ -319,13 +320,13 @@ visualizeRank(meanRank_results)
 ``` r
 
 sessionInfo()
-#> R version 4.6.0 (2026-04-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.4 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -340,21 +341,22 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] rChEA3_1.0.1
+#> [1] rChEA3_1.0.2
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.0    
+#>  [1] gtable_0.3.6       jsonlite_2.0.0     dplyr_1.2.1        compiler_4.6.2    
 #>  [5] crayon_1.5.3       tidyselect_1.2.1   jquerylib_0.1.4    scales_1.4.0      
-#>  [9] systemfonts_1.3.2  textshaping_1.0.5  yaml_2.3.12        fastmap_1.2.0     
-#> [13] ggplot2_4.0.3      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
-#> [17] curl_7.1.0         knitr_1.51         tibble_3.3.1       desc_1.4.3        
-#> [21] lubridate_1.9.5    RColorBrewer_1.1-3 bslib_0.11.0       pillar_1.11.1     
-#> [25] rlang_1.2.0        cachem_1.1.0       xfun_0.57          S7_0.2.2          
-#> [29] fs_2.1.0           sass_0.4.10        timechange_0.4.0   cli_3.6.6         
-#> [33] pkgdown_2.2.0      withr_3.0.2        magrittr_2.0.5     digest_0.6.39     
-#> [37] grid_4.6.0         lifecycle_1.0.5    vctrs_0.7.3        evaluate_1.0.5    
-#> [41] glue_1.8.1         farver_2.1.2       ragg_1.5.2         rmarkdown_2.31    
-#> [45] httr_1.4.8         tools_4.6.0        pkgconfig_2.0.3    htmltools_0.5.9
+#>  [9] systemfonts_1.3.5  textshaping_1.1.0  yaml_2.3.12        fastmap_1.2.0     
+#> [13] ggplot2_4.0.5      R6_2.6.1           labeling_0.4.3     generics_0.1.4    
+#> [17] curl_8.2.0         knitr_1.52         tibble_3.3.1       desc_1.4.3        
+#> [21] lubridate_1.9.5    RColorBrewer_1.1-3 bslib_0.12.0       pillar_1.11.1     
+#> [25] rlang_1.3.0        cachem_1.1.0       xfun_0.63          S7_1.0.1          
+#> [29] fs_2.1.0           sass_0.5.0         otel_0.3.0         timechange_0.4.0  
+#> [33] cli_3.6.6          pkgdown_2.2.1      withr_3.0.3        magrittr_2.0.5    
+#> [37] grid_4.6.2         digest_0.6.39      lifecycle_1.0.5    vctrs_0.7.3       
+#> [41] evaluate_1.0.5     glue_1.8.1         farver_2.1.2       ragg_1.5.2        
+#> [45] rmarkdown_2.32     httr_1.4.9         tools_4.6.2        pkgconfig_2.0.3   
+#> [49] htmltools_0.5.9
 ```
 
 ## Citation
@@ -366,6 +368,10 @@ Utti, V., Jagodnik, K.M., Kropiwnicki, E., Wang, Z., & Ma’ayan, A.
 (2019). ChEA3: transcription factor enrichment analysis by orthogonal
 omics integration. *Nucleic Acids Research*, 47(W1), W212–W224.
 [doi:10.1093/nar/gkz446](https://doi.org/10.1093/nar/gkz446)
+
+Tav, C. rChEA3: R Client for the ChEA3 Transcription Factor Enrichment
+API. R package.
+[doi:10.32614/CRAN.package.rChEA3](https://doi.org/10.32614/CRAN.package.rChEA3)
 
 ## Resources
 

@@ -79,9 +79,11 @@ exportResults(
 #>     ✔ Enrichr — TF-target co-occurrence in Enrichr queries
 #>         Use <your_result>[["Enrichr--Queries"]]
 #>   ──────────────────── 
-    exportResults(results,
-    output_dir = tempdir(),
-    output_file = "rChEA3_results_a549_dex_downreg.xlsx")
-#>  > rChEA3 results saved in /tmp/RtmpOJlQP4/20260528_rChEA3_results_a549_dex_downreg.xlsx
+    if (!is.null(results)) {
+        exportResults(results,
+                      output_dir = tempdir(),
+                      output_file = "rChEA3_results_a549_dex_downreg.xlsx")
+    }
+#>  > rChEA3 results saved in /tmp/Rtmpn8qugb/20261208_rChEA3_results_a549_dex_downreg.xlsx
 # }
 ```

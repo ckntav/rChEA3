@@ -21,9 +21,9 @@ A character string (e.g., "20250908").
 # Print the date stored at package load
 library(rChEA3)
 today
-#> [1] "20260528"
+#> [1] "20261208"
 
 # Use it in a filename
 paste0(today, "_rCHEA3_plot_meanRank.pdf")
-#> [1] "20260528_rCHEA3_plot_meanRank.pdf"
+#> [1] "20261208_rCHEA3_plot_meanRank.pdf"
 ```

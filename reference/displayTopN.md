@@ -41,8 +41,13 @@ rows (and `columns` if provided).
     genes <- c("TP53", "MYC", "STAT3", "FOXO1", "BRCA1")
     results <- queryChEA3(genes, verbose = FALSE)
 
-    # Display top 10 TFs from each collection
-    displayTopN(results)
+    if (!is.null(results)) {
+        # Display top 10 TFs from each collection
+        displayTopN(results)
+
+        # Display only top 5 with specific columns
+        displayTopN(results, n = 5, columns = c("Rank", "TF", "Score", "FDR"))
+    }
 #> Top 10 per collection 
 #> ────────────────────────────── 
 #>   ► Integrated Results
@@ -190,9 +195,6 @@ rows (and `columns` if provided).
 #>            10  ARNT   0.0071230     ARNT         5   1.514e-07 7.98e-06      68.71
 #> 
 #>   ──────────────────── 
-
-    # Display only top 5 with specific columns
-    displayTopN(results, n = 5, columns = c("Rank", "TF", "Score", "FDR"))
 #> Top 5 per collection 
 #> ────────────────────────────── 
 #>   ► Integrated Results
