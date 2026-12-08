@@ -1,3 +1,18 @@
+# rChEA3 1.0.2
+
+## Bug fixes
+
+* `queryChEA3()` now fails gracefully, as required by CRAN policy: if the
+  ChEA3 API cannot be reached, returns an error status (e.g. HTTP 504), or
+  sends a response in an unexpected format, it shows an informative message
+  and returns `NULL` (invisibly) instead of throwing an error. Requests also
+  time out after 60 seconds.
+* Examples and the vignette no longer error when the ChEA3 API is
+  unavailable: steps that need results are skipped, and the vignette shows a
+  note explaining why outputs are missing.
+* Tests that query the live API are skipped when it is unavailable; new
+  offline tests cover the graceful failure behavior.
+
 # rChEA3 1.0.1
 
 ## New features

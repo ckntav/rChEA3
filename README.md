@@ -338,13 +338,7 @@ identify the strongest candidates for your gene list.
 visualizeRank(meanRank_results)
 ```
 
-<img src="man/figures/README-visualize-1.png" width="100%" />
-
-## Contributing
-
-Pull requests are welcome. If you find a bug, have a suggestion, or want
-to add a feature, please open an issue first to discuss what you would
-like to change.
+<img src="man/figures/README-visualize-1.png" alt="" width="100%" />
 
 ## Citation
 
@@ -355,6 +349,21 @@ Utti, V., Jagodnik, K.M., Kropiwnicki, E., Wang, Z., & Ma’ayan, A.
 (2019). ChEA3: transcription factor enrichment analysis by orthogonal
 omics integration. *Nucleic Acids Research*, 47(W1), W212–W224.
 [doi:10.1093/nar/gkz446](https://doi.org/10.1093/nar/gkz446)
+
+Tav, C. rChEA3: R Client for the ChEA3 Transcription Factor Enrichment
+API. R package.
+[doi:10.32614/CRAN.package.rChEA3](https://doi.org/10.32614/CRAN.package.rChEA3)
+
+## Publications using rChEA3
+
+- [Spatial transcriptomics reveals brain-wide circadian disruption in an
+  Alzheimer’s disease
+  model](https://www.biorxiv.org/content/10.64898/2026.01.26.701799v1)
+- [Disease-associated microRNA, miR-9-2, regulates timing of retinal
+  progenitor cell competence and maintenance of Müller glial
+  identity](https://www.biorxiv.org/content/10.64898/2026.03.27.714903v1.full)
+- [Analysis of gene expression changes after Latrunculin B-induced actin
+  depolymerization](https://www.biorxiv.org/content/10.64898/2026.10.14.759175v1)
 
 ## Resources
 

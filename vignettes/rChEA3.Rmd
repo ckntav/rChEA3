@@ -77,6 +77,13 @@ Provide a vector of gene symbols as input. The gene list should consist of [HGNC
 ```{r submit}
 genes <- c("TP53", "ESR1", "MYC", "NIPBL", "BRCA1")
 results <- queryChEA3(genes)
+api_ok <- !is.null(results)
+```
+
+```{r api-unavailable, eval = !api_ok, echo = FALSE, results = "asis"}
+cat("> **Note:** The ChEA3 API could not be reached when this vignette was",
+    "built, so the outputs of the following steps are not shown.",
+    "Run the code locally to see the results.\n")
 ```
 
 By default, the query is sent to the public ChEA3 API (`https://maayanlab.cloud/chea3/api/enrich/`). If you run a local or self-hosted ChEA3 instance (see the [ChEA3 source repository](https://github.com/MaayanLab/chea3)), pass its endpoint through the `url` argument:
@@ -94,7 +101,7 @@ The URL must point to the full `enrich/` endpoint.
 The function displayTopN() allows a quick inspection of the results by showing the top transcription factors from each collection.
 By default, the top 10 transcription factors are displayed without applying thresholds.
 
-```{r inspect}
+```{r inspect, eval = api_ok}
 displayTopN(results)
 ```
 
@@ -102,14 +109,14 @@ displayTopN(results)
 
 Each ChEA3 collection can be accessed by name. For example, to retrieve the integrated ranking:
 
-```{r extract}
+```{r extract, eval = api_ok}
 meanRank_results <- results[["Integrated--meanRank"]]
 head(meanRank_results)
 ```
 
 ## 4. Generate the visualization
 
-```{r visualize}
+```{r visualize, eval = api_ok}
 visualizeRank(meanRank_results)
 ```
 
@@ -124,6 +131,8 @@ sessionInfo()
 If you use this package, please cite:
 
 Keenan, A.B., Torre, D., Lachmann, A., Leong, A.K., Wojciechowicz, M.L., Utti, V., Jagodnik, K.M., Kropiwnicki, E., Wang, Z., & Ma'ayan, A. (2019). ChEA3: transcription factor enrichment analysis by orthogonal omics integration. *Nucleic Acids Research*, 47(W1), W212–W224. [doi:10.1093/nar/gkz446](https://doi.org/10.1093/nar/gkz446)
+
+Tav, C. rChEA3: R Client for the ChEA3 Transcription Factor Enrichment API. R package. [doi:10.32614/CRAN.package.rChEA3](https://doi.org/10.32614/CRAN.package.rChEA3)
 
 # Resources
 
