@@ -39,8 +39,10 @@ to an Excel workbook, with one sheet per collection.
 \donttest{
     data(a549_dex_downreg)
     results <- queryChEA3(genes = a549_dex_downreg, query_name = "test_a549_dex_downreg")
-    exportResults(results,
-    output_dir = tempdir(),
-    output_file = "rChEA3_results_a549_dex_downreg.xlsx")
+    if (!is.null(results)) {
+        exportResults(results,
+                      output_dir = tempdir(),
+                      output_file = "rChEA3_results_a549_dex_downreg.xlsx")
+    }
 }
 }

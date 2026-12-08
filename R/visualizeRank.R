@@ -41,12 +41,15 @@
 #' # Example with integrated meanRank results
 #' genes <- c("STAT3", "RELA", "MYC", "FOXO1", "TP53")
 #' results <- queryChEA3(genes, verbose = FALSE)
-#' meanRank_res <- results[["Integrated--meanRank"]]
-#' visualizeRank(meanRank_res, y_metric = "Score", top_n = 15)
 #'
-#' # Example with ChIP-seq results (FET p-value-based)
-#' chip_res <- results[["ENCODE--ChIP-seq"]]
-#' visualizeRank(chip_res, y_metric = "FET p-value")
+#' if (!is.null(results)) {
+#'     meanRank_res <- results[["Integrated--meanRank"]]
+#'     visualizeRank(meanRank_res, y_metric = "Score", top_n = 15)
+#'
+#'     # Example with ChIP-seq results (FET p-value-based)
+#'     chip_res <- results[["ENCODE--ChIP-seq"]]
+#'     visualizeRank(chip_res, y_metric = "FET p-value")
+#' }
 #' }
 visualizeRank <- function(df_result,
                           y_metric = c("auto", "FDR", "FET p-value", "Score"),

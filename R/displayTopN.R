@@ -14,11 +14,13 @@
 #'     genes <- c("TP53", "MYC", "STAT3", "FOXO1", "BRCA1")
 #'     results <- queryChEA3(genes, verbose = FALSE)
 #'
-#'     # Display top 10 TFs from each collection
-#'     displayTopN(results)
+#'     if (!is.null(results)) {
+#'         # Display top 10 TFs from each collection
+#'         displayTopN(results)
 #'
-#'     # Display only top 5 with specific columns
-#'     displayTopN(results, n = 5, columns = c("Rank", "TF", "Score", "FDR"))
+#'         # Display only top 5 with specific columns
+#'         displayTopN(results, n = 5, columns = c("Rank", "TF", "Score", "FDR"))
+#'     }
 #' }
 displayTopN <- function(
         results,

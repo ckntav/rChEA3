@@ -4,12 +4,28 @@ test_that("queryChEA3 requires character vector input", {
   expect_error(queryChEA3(character(0)), "length\\(genes\\) > 0")
 })
 
+test_that("queryChEA3 fails gracefully when the API is unreachable", {
+  dead_url <- "http://127.0.0.1:9/chea3/api/enrich/"
+
+  expect_message(
+    result <- queryChEA3(c("MYC", "FOXO1"), url = dead_url),
+    "Could not reach the ChEA3 API"
+  )
+  expect_null(result)
+})
+
+test_that("queryChEA3 does not error when the API is unreachable", {
+  dead_url <- "http://127.0.0.1:9/chea3/api/enrich/"
+  expect_no_error(suppressMessages(queryChEA3("MYC", url = dead_url)))
+})
+
 test_that("queryChEA3 returns a named list", {
   skip_if_offline()
   skip_on_cran()
 
   genes <- c("SMAD9", "FOXO1", "MYC")
   result <- queryChEA3(genes, verbose = FALSE)
+  skip_if(is.null(result), "ChEA3 API unavailable")
 
   expect_type(result, "list")
   expect_true(length(names(result)) > 0)
@@ -21,6 +37,7 @@ test_that("queryChEA3 returns expected collections", {
 
   genes <- c("SMAD9", "FOXO1", "MYC", "STAT1", "STAT3")
   result <- queryChEA3(genes, verbose = FALSE)
+  skip_if(is.null(result), "ChEA3 API unavailable")
 
   expected_collections <- c(
     "Integrated--meanRank", "Integrated--topRank",
@@ -39,6 +56,7 @@ test_that("queryChEA3 data frames have correct structure", {
 
   genes <- c("SMAD9", "FOXO1", "MYC")
   result <- queryChEA3(genes, verbose = FALSE)
+  skip_if(is.null(result), "ChEA3 API unavailable")
 
   # Check that all elements are data frames
   expect_true(all(sapply(result, is.data.frame)))
@@ -56,6 +74,8 @@ test_that("queryChEA3 verbose parameter works", {
   skip_on_cran()
 
   genes <- c("MYC", "FOXO1")
+  probe <- suppressMessages(queryChEA3(genes, verbose = FALSE))
+  skip_if(is.null(probe), "ChEA3 API unavailable")
 
   # With verbose = FALSE, should not print
   expect_silent(queryChEA3(genes, verbose = FALSE))
