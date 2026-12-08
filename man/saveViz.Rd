@@ -59,16 +59,19 @@ the filename.
 \donttest{
     genes <- c("TP53", "MYC", "STAT3")
     results <- queryChEA3(genes, verbose = FALSE)
-    meanRank_res <- results[["Integrated--meanRank"]]
 
-    # Create visualization
-    viz <- visualizeRank(meanRank_res)
+    if (!is.null(results)) {
+        meanRank_res <- results[["Integrated--meanRank"]]
 
-    # Save as PDF
-    saveViz(viz, output_dir = tempdir(), output_file = "chea3_results")
+        # Create visualization
+        viz <- visualizeRank(meanRank_res)
 
-    # Save as PNG with custom dimensions
-    saveViz(viz, output_dir = tempdir(), output_file = "chea3_results",
-            format = "png", width = 10, height = 6)
+        # Save as PDF
+        saveViz(viz, output_dir = tempdir(), output_file = "chea3_results")
+
+        # Save as PNG with custom dimensions
+        saveViz(viz, output_dir = tempdir(), output_file = "chea3_results",
+                format = "png", width = 10, height = 6)
+    }
 }
 }
